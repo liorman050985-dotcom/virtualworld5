@@ -1,0 +1,65 @@
+/* Basic layout */
+html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: system-ui, Arial, sans-serif; }
+#game { display: block; width: 100vw; height: 100vh; }
+#hud { position: fixed; top: 10px; left: 10px; background: rgba(0,0,0,0.5); padding: 8px 10px; border-radius: 8px; display: flex; gap: 6px; align-items: center; }
+#hud input { padding: 6px 8px; border-radius: 6px; border: 1px solid #333; background: #1b1b1b; color: #eee; }
+#hud button { padding: 6px 10px; border-radius: 6px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; }
+#status { margin-inline-start: 8px; opacity: 0.8; }
+#online { margin-inline-start: 10px; color: #b6f7b6; font-weight: 600; }
+
+#chat { position: fixed; left: 50%; transform: translateX(-50%); bottom: 3vh; width: clamp(320px, 70vw, 880px); max-height: 40vh; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
+/* History hidden by default */
+#messages { display: none; }
+/* Overlay history above chat when open */
+#chat.history-open #messages {
+  display: block;
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  width: clamp(280px, 60vw, 720px);
+  height: 28vh;
+  background: rgba(0,0,0,0.7);
+  padding: 10px;
+  border-radius: 12px;
+  overflow-y: auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+.msg { margin-bottom: 6px; }
+.msg .name { color: #a0d2ff; margin-inline-end: 6px; }
+#chatToggle { align-self: center; padding: 6px 10px; border-radius: 10px; border: 1px solid #333; background: #262b31; color: #eee; cursor: pointer; opacity: 0.9; }
+#chatToggle:hover { opacity: 1; }
+#chatForm { position: relative; display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 8px; }
+#emojiBtn { padding: 8px 10px; border-radius: 10px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; }
+#chatInput { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #333; background: #1b1b1b; color: #eee; }
+#chatForm button { padding: 10px 14px; border-radius: 10px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; }
+#emojiPanel { position: absolute; inset-inline-start: 0; bottom: calc(100% + 6px); background: rgba(20,22,26,0.95); border: 1px solid #333; border-radius: 10px; padding: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.35); display: none; z-index: 30; }
+#emojiPanel.open { display: grid; grid-template-columns: repeat(8, 2em); gap: 6px; }
+#emojiPanel .emojiItem { font-size: 20px; line-height: 1; padding: 4px; width: 2em; height: 2em; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #eee; cursor: pointer; }
+#emojiPanel .emojiItem:hover { background: #2a2f36; border-color: #3a3f47; }
+
+/* Bag button smaller than chat send button */
+#bagBtn { width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid #333; background: #2a2a2a; color: #eee; cursor: pointer; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Bag window panel - appears near emoji button, not covering chat input */
+#bagPanel { position: fixed; inset: 0; display: none; z-index: 1000; background: rgba(0,0,0,0.35); }
+#bagPanel.open { display: flex; align-items: center; justify-content: center; }
+#bagPanel .bagWindow {
+  width: min(360px, 80vw);
+  background: rgba(20,22,26,0.96);
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+#bagPanel .bagHeader { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; padding: 10px 12px; background: #20242a; border-bottom: 1px solid #333; }
+#bagPanel .bagHeader .title { font-weight: 700; }
+#bagPanel .tabs { display: inline-flex; gap: 6px; }
+#bagPanel .tabBtn { padding: 6px 10px; border-radius: 8px; border: 1px solid #3a3f47; background: #2a2f36; color: #eee; cursor: pointer; }
+#bagPanel .tabBtn.active { background: #3a4b5f; border-color: #4a5b6f; }
+#bagPanel .closeBtn { background: transparent; border: 1px solid #444; color: #ddd; border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+#bagPanel .bagBody { padding: 10px; max-height: 40vh; overflow: auto; }
+#bagPanel .bagGrid { display: grid; grid-template-columns: repeat(4, minmax(64px, 1fr)); gap: 10px; }
+#bagPanel .bagCell { background: #242a31; border: 1px solid #3a3f47; border-radius: 10px; padding: 10px; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+#bagPanel .bagCell:hover { background: #2d3440; }
+#bagPanel .bagCell .icon { font-size: 22px; line-height: 1; }
+#bagPanel .bagCell .name { font-size: 12px; color: #ddd; text-align: center; }
